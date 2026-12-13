@@ -113,6 +113,55 @@ cd ~/Repos/lightpanda-cve/pocs && python3 -m http.server 8099
 # -> Lightpanda fatal signal: SEGV (11), address: 0xfffffffdffffffff, rc 139
 ```
 
+## Hardening (deterministic proof)
+
+The crash is not a flaky heap effect; the fault address is fully predicted by
+the wrapped arithmetic. With `data` an empty `ArrayBuffer`, Lightpanda stores
+the V8 sentinel `0xffffffffffffffff` as the buffer pointer (`self._data.ptr`),
+so the copy source is:
+
+```
+addr = (0xffffffffffffffff + (planeIndex * 2^31 + frameOffset) * 4) mod 2^64
+```
+
+| plane / offset | predicted addr | observed (5/5 and 10/10 runs) |
+|---|---|---|
+| 2147483647 / 0 | `0xfffffffdffffffff` | `0xfffffffdffffffff` |
+| 0 / 0 | `0xffffffffffffffff` | `0xffffffffffffffff` |
+| 1 / 0 | `0x1ffffffff` | `0x1ffffffff` |
+| 0 / 2 | `0x7` | `0x7` |
+
+Controls in the same matrix: sane 1-frame `AudioData` copies successfully;
+`frames=0` and `frames=2^31, channels=2^30` are rejected with `TypeError`;
+the overflow constructor without `copyTo` is accepted and exits 0.
+
+`gdb` on the release build stops in `__memcpy_avx_unaligned_erms` called from
+`AudioData.zig:268`, with `self._data.ptr = 0xffffffffffffffff`,
+`self._data.len = 0`, `byte_length = 4`, `rsi == si_addr == 0xfffffffdffffffff`.
+
+`serve` mode, 3 restart cycles: while a second, idle CDP session is attached,
+the attacker page drops both sockets, the process exits with SIGSEGV, and
+`/json/version` is unreachable. Server RSS stays around 25 MB, so this is a
+memory-safety fault, not OOM.
+
+An independent worktree build of the same commit
+(`/tmp/lp-hard`, sha256 `bf475f5ac9867c3abb5c59771e554ba141c0de2b06665f4269f8bc972c48be18`,
+version `1.1.0-dev.13208+af083c8f0`) reproduces 20/20 crashes with the same
+addresses. Binary hashes differ from the original build only because the build
+root path is embedded in DWARF.
+
+Reproduce all of it:
+
+```
+hardening/run_matrix.sh /tmp/lp-fast/bin/lightpanda 10
+python3 hardening/serve_multitenant.py /tmp/lp-fast/bin/lightpanda 9333 3
+gdb -q -batch -x hardening/gdb.cmd /tmp/lp-fast/bin/lightpanda
+```
+
+Transcripts: `evidence/hardening/`. A plane-0 copy was also attempted as a
+potential heap-read primitive; it faults at the sentinel (`0xffffffffffffffff`)
+before any readable memory, so the finding remains availability-only.
+
 ## Report metadata
 
 Full report: [`cve-submission/report_20261213_170229.md`](cve-submission/report_20261213_170229.md)

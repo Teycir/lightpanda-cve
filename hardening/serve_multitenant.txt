@@ -1,0 +1,24 @@
+[cycle 1] server pid=47652 up, ws=ws://127.0.0.1:9333/ VmRSS=25008kB
+[cycle 1] victim session A attached: target=FID-0000000001 session=SID-1 (idle)
+[cycle 1] attacker session B attached: target=FID-0000000001 session=SID-1
+[cycle 1] B -> Page.navigate payload
+[cycle 1] closed: [('A', "WebSocketConnectionClosedException('Connection to remote host was lost.')"), ('B', "WebSocketConnectionClosedException('Connection to remote host was lost.')")]
+[cycle 1] server exit=-11
+[cycle 1] post-attack /json/version: <urlopen error [Errno 111] Connection refused>
+[cycle 1] log tail: backtrace: 0x7ee3ac588a55 0x5300169 0x52fe804 0x52fb85c 0x52fb5ab 0x3a7b37a 0x3a7b632 0x3894524 0x2a644d0 0x2a6dc3e 0x2bbc00f 0x585ad78 page: 2 url: http://127.0.0.1:8099/matrix.html?frames=2147483648&ch=2147483648&copy=1&dst=4&plane=2147483647&count=1
+[cycle 2] server pid=47682 up, ws=ws://127.0.0.1:9333/ VmRSS=25316kB
+[cycle 2] victim session A attached: target=FID-0000000001 session=SID-1 (idle)
+[cycle 2] attacker session B attached: target=FID-0000000001 session=SID-1
+[cycle 2] B -> Page.navigate payload
+[cycle 2] closed: [('A', "WebSocketConnectionClosedException('Connection to remote host was lost.')"), ('B', "WebSocketConnectionClosedException('Connection to remote host was lost.')")]
+[cycle 2] server exit=-11
+[cycle 2] post-attack /json/version: <urlopen error [Errno 111] Connection refused>
+[cycle 2] log tail: backtrace: 0x72f8e4588a55 0x5300169 0x52fe804 0x52fb85c 0x52fb5ab 0x3a7b37a 0x3a7b632 0x3894524 0x2a644d0 0x2a6dc3e 0x2bbc00f 0x585ad78 page: 2 url: http://127.0.0.1:8099/matrix.html?frames=2147483648&ch=2147483648&copy=1&dst=4&plane=2147483647&count=1
+[cycle 3] server pid=47710 up, ws=ws://127.0.0.1:9333/ VmRSS=25172kB
+[cycle 3] victim session A attached: target=FID-0000000001 session=SID-1 (idle)
+[cycle 3] attacker session B attached: target=FID-0000000001 session=SID-1
+[cycle 3] B -> Page.navigate payload
+[cycle 3] closed: [('A', "WebSocketConnectionClosedException('Connection to remote host was lost.')"), ('B', "WebSocketConnectionClosedException('Connection to remote host was lost.')")]
+[cycle 3] server exit=-11
+[cycle 3] post-attack /json/version: <urlopen error [Errno 111] Connection refused>
+[cycle 3] log tail: backtrace: 0x71fd7a588a55 0x5300169 0x52fe804 0x52fb85c 0x52fb5ab 0x3a7b37a 0x3a7b632 0x3894524 0x2a644d0 0x2a6dc3e 0x2bbc00f 0x585ad78 page: 2 url: http://127.0.0.1:8099/matrix.html?frames=2147483648&ch=2147483648&copy=1&dst=4&plane=2147483647&count=1

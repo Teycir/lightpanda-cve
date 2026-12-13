@@ -1,0 +1,129 @@
+[32mGEF[0m for linux ready, type `[4m[33mgef[24m[0m' to start, `[4m[35mgef config[24m[0m' to configure
+[1m[32m93[0m commands loaded and [1m[34m5[0m functions added for GDB [1m[33m15.1[0m in 0.00ms using Python engine [1m[31m3.12[0m
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+[New Thread 0x7ffff7bff6c0 (LWP 47773)]
+[New Thread 0x7ffff6bfe6c0 (LWP 47774)]
+[New Thread 0x7ffff63fd6c0 (LWP 47775)]
+[New Thread 0x7ffff5bfc6c0 (LWP 47776)]
+[New Thread 0x7ffff53fb6c0 (LWP 47777)]
+[New Thread 0x7ffff4bfa6c0 (LWP 47778)]
+[New Thread 0x7fffe7fff6c0 (LWP 47779)]
+[New Thread 0x7fffe77fe6c0 (LWP 47780)]
+[New Thread 0x7fffe6ffd6c0 (LWP 47781)]
+[New Thread 0x7fffe67fc6c0 (LWP 47782)]
+[New Thread 0x7fffe5ffb6c0 (LWP 47783)]
+[New Thread 0x7fffe57fa6c0 (LWP 47784)]
+[New Thread 0x7fffe4ff96c0 (LWP 47785)]
+[New Thread 0x7fffdffff6c0 (LWP 47786)]
+[New Thread 0x7fffdf7fe6c0 (LWP 47787)]
+[New Thread 0x7fffdeffd6c0 (LWP 47788)]
+[New Thread 0x7fffde7fc6c0 (LWP 47789)]
+[New Thread 0x7fffdd7fb6c0 (LWP 47790)]
+[New Thread 0x7fffcffff6c0 (LWP 47791)]
+
+Thread 20 "lightpanda" received signal SIGSEGV, Segmentation fault.
+[Switching to Thread 0x7fffcffff6c0 (LWP 47791)]
+__memcpy_avx_unaligned_erms () at ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:331
+warning: 331	../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S: Aucun fichier ou dossier de ce nom
+[H[J[ Legend: [1m[31mModified register[0m | [31mCode[0m | [32mHeap[0m | [35mStack[0m | [33mString[0m ]
+[1;38;5;240m───────────────────────────────────────────────────────────────────────────────────── [0m[36mregisters[0m[1;38;5;240m ────[0m
+[1m[31m$rax   [0m: 0x00007fffc0094270  →  0x0000000000000000
+[1m[31m$rbx   [0m: 0x3               
+[1m[31m$rcx   [0m: 0x7               
+[1m[31m$rdx   [0m: 0x4               
+[1m[31m$rsp   [0m: 0x00007fffcfffab48  →  [31m0x000000000303dfad[0m  →  [1;38;5;240m<browser.js.bridge.Function.init__struct_5431.wrap+044d> mov rdi, QWORD PTR [rbp-0xb0][0m
+[1m[31m$rbp   [0m: 0x00007fffcfffac50  →  0x00007fffcfffac78  →  0x00007fffcfffad70  →  0x00007fffcfffad98  →  0x00007fffcfffae10  →  0x00007fffcfffaf00  →  0x00007fffcfffaf60  →  0x00007fffcfffb010
+[1m[31m$rsi   [0m: 0xfffffffdffffffff
+[1m[31m$rdi   [0m: 0x00007fffc0094270  →  0x0000000000000000
+[1m[31m$rip   [0m: [31m0x00007ffff7d88a55[0m  →  [1;38;5;240m<__memmove_avx_unaligned_erms+0055> mov ecx, DWORD PTR [rsi+rdx*1-0x4][0m
+[1m[31m$r8    [0m: 0x1               
+[1m[31m$r9    [0m: 0x7               
+[1m[31m$r10   [0m: 0x1               
+[1m[31m$r11   [0m: 0x1               
+[1m[31m$r12   [0m: 0x00007fffc0094270  →  0x0000000000000000
+[1m[31m$r13   [0m: 0x4               
+[1m[31m$r14   [0m: 0x7               
+[1m[31m$r15   [0m: 0x00007fffcfffacb0  →  0x000007f401184f89  →  0xe5000007e5013f0c
+[1m[31m$eflags[0m: [[1mZERO[0m carry [1mPARITY[0m adjust sign trap [1mINTERRUPT[0m direction overflow [1mRESUME[0m virtualx86 identification]
+[34m$cs[0m: 0x33 [34m$ss[0m: 0x2b [34m$ds[0m: 0x00 [34m$es[0m: 0x00 [34m$fs[0m: 0x00 [34m$gs[0m: 0x00 
+[1;38;5;240m───────────────────────────────────────────────────────────────────────────────────────── [0m[36mstack[0m[1;38;5;240m ────[0m
+[36m0x00007fffcfffab48[0m│+0x0000: [31m0x000000000303dfad[0m  →  [1;38;5;240m<browser.js.bridge.Function.init__struct_5431.wrap+044d> mov rdi, QWORD PTR [rbp-0xb0][0m[1m[34m	 ← $rsp[0m
+[36m0x00007fffcfffab50[0m│+0x0008: 0x0000000000000000
+[36m0x00007fffcfffab58[0m│+0x0010: 0x00007fffc0094270  →  0x0000000000000000
+[36m0x00007fffcfffab60[0m│+0x0018: 0x0000000000000004
+[36m0x00007fffcfffab68[0m│+0x0020: 0x0000000000000000
+[36m0x00007fffcfffab70[0m│+0x0028: 0x0000000000000000
+[36m0x00007fffcfffab78[0m│+0x0030: 0x0000000000000000
+[36m0x00007fffcfffab80[0m│+0x0038: 0x0000000100000001
+[1;38;5;240m─────────────────────────────────────────────────────────────────────────────────── [0m[36mcode:x86:64[0m[1;38;5;240m ────[0m
+   [1;38;5;240m0x7ffff7d88a4d <__memmove_avx_unaligned_erms+004d> mov    WORD PTR [rdi+rdx*1-0x2], si[0m
+   [1;38;5;240m0x7ffff7d88a52 <__memmove_avx_unaligned_erms+0052> mov    BYTE PTR [rdi], cl[0m
+   [1;38;5;240m0x7ffff7d88a54 <__memmove_avx_unaligned_erms+0054> ret    [0m
+ [32m→ 0x7ffff7d88a55 <__memmove_avx_unaligned_erms+0055> mov    ecx, DWORD PTR [rsi+rdx*1-0x4][0m
+   0x7ffff7d88a59 <__memmove_avx_unaligned_erms+0059> mov    esi, DWORD PTR [rsi]
+   0x7ffff7d88a5b <__memmove_avx_unaligned_erms+005b> mov    DWORD PTR [rdi+rdx*1-0x4], ecx
+   0x7ffff7d88a5f <__memmove_avx_unaligned_erms+005f> mov    DWORD PTR [rdi], esi
+   0x7ffff7d88a61 <__memmove_avx_unaligned_erms+0061> ret    
+   0x7ffff7d88a62 <__memmove_avx_unaligned_erms+0062> vmovdqu xmm0, XMMWORD PTR [rsi]
+[1;38;5;240m─────────────────────────────────────────────────────────────────────────────────────── [0m[36mthreads[0m[1;38;5;240m ────[0m
+[[1m[35m#0[0m] Id 13, Name: "V8 DefaultWorke", [1m[31mstopped[0m [34m0x7ffff7d2716d[0m in [1m[33msyscall[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#1[0m] Id 11, Name: "V8 DefaultWorke", [1m[31mstopped[0m [34m0x7ffff7d2716d[0m in [1m[33msyscall[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#2[0m] Id 10, Name: "V8 DefaultWorke", [1m[31mstopped[0m [34m0x7ffff7d2716d[0m in [1m[33msyscall[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#3[0m] Id 8, Name: "V8 DefaultWorke", [1m[31mstopped[0m [34m0x7ffff7d2716d[0m in [1m[33msyscall[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#4[0m] Id 7, Name: "V8 DefaultWorke", [1m[31mstopped[0m [34m0x7ffff7d2716d[0m in [1m[33msyscall[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#5[0m] Id 6, Name: "V8 DefaultWorke", [1m[31mstopped[0m [34m0x7ffff7d2716d[0m in [1m[33msyscall[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[32m#6[0m] Id 20, Name: "lightpanda", [1m[31mstopped[0m [34m0x7ffff7d88a55[0m in [1m[33m__memcpy_avx_unaligned_erms[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#7[0m] Id 5, Name: "V8 DefaultWorke", [1m[31mstopped[0m [34m0x7ffff7d2716d[0m in [1m[33msyscall[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#8[0m] Id 1, Name: "lightpanda", [1m[31mstopped[0m [34m0x7ffff7c98b41[0m in [1m[33m__futex_abstimed_wait_common64[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#9[0m] Id 12, Name: "V8 DefaultWorke", [1m[31mstopped[0m [34m0x7ffff7d2716d[0m in [1m[33msyscall[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#10[0m] Id 4, Name: "V8 DefaultWorke", [1m[31mstopped[0m [34m0x7ffff7d2716d[0m in [1m[33msyscall[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#11[0m] Id 14, Name: "V8 DefaultWorke", [1m[31mstopped[0m [34m0x7ffff7d2716d[0m in [1m[33msyscall[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#12[0m] Id 2, Name: "lightpanda", [1m[31mstopped[0m [34m0x7ffff7c45fc8[0m in [1m[33m__GI___sigtimedwait[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#13[0m] Id 9, Name: "V8 DefaultWorke", [1m[31mstopped[0m [34m0x7ffff7d2716d[0m in [1m[33msyscall[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#14[0m] Id 3, Name: "V8 DefaultWorke", [1m[31mstopped[0m [34m0x7ffff7d2716d[0m in [1m[33msyscall[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#15[0m] Id 15, Name: "V8 DefaultWorke", [1m[31mstopped[0m [34m0x7ffff7d2716d[0m in [1m[33msyscall[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#16[0m] Id 16, Name: "V8 DefaultWorke", [1m[31mstopped[0m [34m0x7ffff7d2716d[0m in [1m[33msyscall[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#17[0m] Id 19, Name: "lightpanda", [1m[31mstopped[0m [34m0x35a1d11[0m in [1m[33mos.linux.x86_64.syscall4[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#18[0m] Id 17, Name: "V8 DefaultWorke", [1m[31mstopped[0m [34m0x7ffff7d2716d[0m in [1m[33msyscall[0m (), reason: [1m[35mSIGSEGV[0m
+[[1m[35m#19[0m] Id 18, Name: "lightpanda", [1m[31mstopped[0m [34m0x35a1d11[0m in [1m[33mos.linux.x86_64.syscall4[0m (), reason: [1m[35mSIGSEGV[0m
+[1;38;5;240m───────────────────────────────────────────────────────────────────────────────────────── [0m[36mtrace[0m[1;38;5;240m ────[0m
+[[1m[32m#0[0m] 0x7ffff7d88a55 → [32m__memcpy_avx_unaligned_erms[0m()
+[[1m[35m#1[0m] 0x303dfad → [32mbrowser.webapi.webcodecs.AudioData.copyTo[0m([33mself[0m=0x7fffc00a3cd0, [33mdestination[0m={value = {local = 0x7fffcfffab90, handle = 0x7fffcfffacb0}}, [33moptions[0m={format = {ptr = 0x0, len = 0x0}, frameCount = {payload = {value = 0x1}, some = 0x1}, frameOffset = {value = 0x0}, planeIndex = {value = 0x7fffffff}})
+[[1m[35m#2[0m] 0x303dfad → [32mbrowser.js.Caller.Function._call__func_35087[0m([33mlocal[0m=0x7fffcfffab90)
+[[1m[35m#3[0m] 0x303dfad → [32mbrowser.js.Caller.Function.call__func_35085[0m([33minfo_handle[0m=0x7fffcfffac60)
+[[1m[35m#4[0m] 0x303dfad → [32mbrowser.js.bridge.Function.init__struct_5431.wrap[0m([33mhandle[0m=0x7fffcfffac60)
+[[1m[35m#5[0m] 0x5300169 → [32mBuiltins_CallApiCallbackGeneric[0m()
+[1;38;5;240m────────────────────────────────────────────────────────────────────────────────────────────────────[0m
+
+=== SIGSEGV ===
+#0  __memcpy_avx_unaligned_erms () at ../sysdeps/x86_64/multiarch/memmove-vec-unaligned-erms.S:331
+#1  0x000000000303dfad in browser.webapi.webcodecs.AudioData.copyTo (self=0x7fffc00a3cd0, destination=..., options=...) at /home/teycir/audit/browser/src/browser/webapi/webcodecs/AudioData.zig:268
+#2  browser.js.Caller.Function._call__func_35087 (local=0x7fffcfffab90) at /home/teycir/audit/browser/src/browser/js/Caller.zig:959
+#3  browser.js.Caller.Function.call__func_35085 (info_handle=0x7fffcfffac60) at /home/teycir/audit/browser/src/browser/js/Caller.zig:905
+
+=== frame 1: AudioData.copyTo ===
+#1  0x000000000303dfad in browser.webapi.webcodecs.AudioData.copyTo (self=0x7fffc00a3cd0, destination=..., options=...) at /home/teycir/audit/browser/src/browser/webapi/webcodecs/AudioData.zig:268
+268	        @memcpy(dest, self._data[start..][0..dest.len]);
+self = 0x7fffc00a3cd0
+destination = {value = {local = 0x7fffcfffab90, handle = 0x7fffcfffacb0}}
+options = {format = {ptr = 0x0, len = 0x0}, frameCount = {payload = {value = 0x1}, some = 0x1}, frameOffset = {value = 0x0}, planeIndex = {value = 0x7fffffff}}
+$1 = 0xffffffffffffffff
+$2 = 0x0
+$3 = 0x4
+
+=== faulting instruction / registers ===
+=> 0x303dfad <browser.js.bridge.Function.init__struct_5431.wrap+1101>:	mov    rdi,QWORD PTR [rbp-0xb0]
+   0x303dfb4 <browser.js.bridge.Function.init__struct_5431.wrap+1108>:	call   0x382de30 <v8__Undefined>
+   0x303dfb9 <browser.js.bridge.Function.init__struct_5431.wrap+1113>:	mov    r14,rax
+$4 = 0xfffffffdffffffff
+$5 = 0x4
+$6 = (void *) 0xfffffffdffffffff
+
+=== expected: rsi == si_addr == UINTPTR_MAX + (2^31-1)*2^31*4 ===
+$7 = 0xfffffffdffffffff

@@ -1,0 +1,6 @@
+run1 rc=139
+run2 rc=139
+run3 rc=139
+	Maximum resident set size (kbytes): 31168		Exit status: 0
+	Maximum resident set size (kbytes): 31592		Exit status: 0
+	Maximum resident set size (kbytes): 31688		Exit status: 0

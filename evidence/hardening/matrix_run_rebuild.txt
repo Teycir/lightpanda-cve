@@ -1,0 +1,41 @@
+control_ok run1 rc=0 addr=- title=COPIED 00000000 expect=rc=0 COPIED
+control_ok run2 rc=0 addr=- title=COPIED 00000000 expect=rc=0 COPIED
+control_ok run3 rc=0 addr=- title=COPIED 00000000 expect=rc=0 COPIED
+control_ok run4 rc=0 addr=- title=COPIED 00000000 expect=rc=0 COPIED
+control_ok run5 rc=0 addr=- title=COPIED 00000000 expect=rc=0 COPIED
+reject_bigprod run1 rc=0 addr=- title=ERR TypeError  expect=rc=0 ERR TypeError
+reject_bigprod run2 rc=0 addr=- title=ERR TypeError  expect=rc=0 ERR TypeError
+reject_bigprod run3 rc=0 addr=- title=ERR TypeError  expect=rc=0 ERR TypeError
+reject_bigprod run4 rc=0 addr=- title=ERR TypeError  expect=rc=0 ERR TypeError
+reject_bigprod run5 rc=0 addr=- title=ERR TypeError  expect=rc=0 ERR TypeError
+reject_frames0 run1 rc=0 addr=- title=ERR TypeError  expect=rc=0 ERR TypeError
+reject_frames0 run2 rc=0 addr=- title=ERR TypeError  expect=rc=0 ERR TypeError
+reject_frames0 run3 rc=0 addr=- title=ERR TypeError  expect=rc=0 ERR TypeError
+reject_frames0 run4 rc=0 addr=- title=ERR TypeError  expect=rc=0 ERR TypeError
+reject_frames0 run5 rc=0 addr=- title=ERR TypeError  expect=rc=0 ERR TypeError
+accepted_nocopy run1 rc=0 addr=- title=ACCEPTED frames=2147483648 ch=2147483648 expect=rc=0 ACCEPTED
+accepted_nocopy run2 rc=0 addr=- title=ACCEPTED frames=2147483648 ch=2147483648 expect=rc=0 ACCEPTED
+accepted_nocopy run3 rc=0 addr=- title=ACCEPTED frames=2147483648 ch=2147483648 expect=rc=0 ACCEPTED
+accepted_nocopy run4 rc=0 addr=- title=ACCEPTED frames=2147483648 ch=2147483648 expect=rc=0 ACCEPTED
+accepted_nocopy run5 rc=0 addr=- title=ACCEPTED frames=2147483648 ch=2147483648 expect=rc=0 ACCEPTED
+crash_plane_last run1 rc=139 addr=0xfffffffdffffffff title=- expect=rc=139 0xfffffffdffffffff
+crash_plane_last run2 rc=139 addr=0xfffffffdffffffff title=- expect=rc=139 0xfffffffdffffffff
+crash_plane_last run3 rc=139 addr=0xfffffffdffffffff title=- expect=rc=139 0xfffffffdffffffff
+crash_plane_last run4 rc=139 addr=0xfffffffdffffffff title=- expect=rc=139 0xfffffffdffffffff
+crash_plane_last run5 rc=139 addr=0xfffffffdffffffff title=- expect=rc=139 0xfffffffdffffffff
+crash_plane_zero run1 rc=139 addr=0xffffffffffffffff title=- expect=rc=139 0xffffffffffffffff
+crash_plane_zero run2 rc=139 addr=0xffffffffffffffff title=- expect=rc=139 0xffffffffffffffff
+crash_plane_zero run3 rc=139 addr=0xffffffffffffffff title=- expect=rc=139 0xffffffffffffffff
+crash_plane_zero run4 rc=139 addr=0xffffffffffffffff title=- expect=rc=139 0xffffffffffffffff
+crash_plane_zero run5 rc=139 addr=0xffffffffffffffff title=- expect=rc=139 0xffffffffffffffff
+crash_plane_one run1 rc=139 addr=0x1ffffffff title=- expect=rc=139 0x1ffffffff
+crash_plane_one run2 rc=139 addr=0x1ffffffff title=- expect=rc=139 0x1ffffffff
+crash_plane_one run3 rc=139 addr=0x1ffffffff title=- expect=rc=139 0x1ffffffff
+crash_plane_one run4 rc=139 addr=0x1ffffffff title=- expect=rc=139 0x1ffffffff
+crash_plane_one run5 rc=139 addr=0x1ffffffff title=- expect=rc=139 0x1ffffffff
+crash_offset2 run1 rc=139 addr=0x7 title=- expect=rc=139 0x7
+crash_offset2 run2 rc=139 addr=0x7 title=- expect=rc=139 0x7
+crash_offset2 run3 rc=139 addr=0x7 title=- expect=rc=139 0x7
+crash_offset2 run4 rc=139 addr=0x7 title=- expect=rc=139 0x7
+crash_offset2 run5 rc=139 addr=0x7 title=- expect=rc=139 0x7
+fault address model: addr = (0xffffffffffffffff + (plane*2^31 + offset)*4) mod 2^64

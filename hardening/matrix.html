@@ -1,0 +1,23 @@
+<!doctype html><title>INIT</title><script>
+// LP-AUDIO-01 arithmetic matrix: every field is driven from the query string so
+// one page covers the positive control, the rejection control and the crash rows.
+const q = new URLSearchParams(location.search);
+const n = s => BigInt(s);
+function hex(u8){return Array.from(u8).slice(0,32).map(b=>b.toString(16).padStart(2,'0')).join('');}
+try {
+  const frames = Number(n(q.get('frames')||'1'));
+  const ch = Number(n(q.get('ch')||'1'));
+  const fmt = q.get('fmt')||'f32-planar';
+  const a = new AudioData({format:fmt, sampleRate:8000, numberOfFrames:frames,
+    numberOfChannels:ch, timestamp:0, data:new ArrayBuffer(Number(q.get('datalen')||'0'))});
+  if (q.get('copy') === '1') {
+    const dst = new ArrayBuffer(Number(q.get('dst')||'4'));
+    a.copyTo(dst, {planeIndex:Number(n(q.get('plane')||'0')),
+                   frameOffset:Number(n(q.get('off')||'0')),
+                   frameCount:Number(n(q.get('count')||'1'))});
+    document.title = 'COPIED ' + hex(new Uint8Array(dst));
+  } else {
+    document.title = 'ACCEPTED frames=' + frames + ' ch=' + ch;
+  }
+} catch (e) { document.title = 'ERR ' + e.name; }
+</script>
