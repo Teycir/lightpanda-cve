@@ -7,8 +7,11 @@ SRC=${SRC:-$HOME/audit/browser}
 COMMIT=af083c8f0e17c7bb5ce65f5a93c4b2dafbbf0242
 ROOT=$(cd "$(dirname "$0")" && pwd)
 bad=0
+OUT=$ROOT/evidence/verify_sweep.txt
+TMP=$(mktemp /tmp/lp-sweep.XXXXXX)
 ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
 ok() { echo "[$(ts)] OK   $*"; }
+run_checks() {
 no() { echo "[$(ts)] FAIL $*"; bad=1; }
 
 echo "== environment"
@@ -47,4 +50,9 @@ echo "== integrity"
 gpg --verify "$ROOT/evidence/SHA256SUMS.txt.asc" "$ROOT/evidence/SHA256SUMS.txt" 2>&1 | grep -qiE "good signature|bonne signature" && ok "signature verifies" || no "signature invalid"
 
 echo "== verdict"
-[ "$bad" = 0 ] && { echo "[$(ts)] ALL CHECKS PASSED"; exit 0; } || { echo "[$(ts)] CHECKS FAILED"; exit 1; }
+if [ "$bad" = 0 ]; then echo "[$(ts)] ALL CHECKS PASSED"; return 0; else echo "[$(ts)] CHECKS FAILED"; return 1; fi
+}
+# write the transcript only after all checks ran, so hashing itself stays stable
+run_checks >"$TMP" 2>&1; rc=$?
+cat "$TMP"; cp "$TMP" "$OUT"; rm -f "$TMP"
+exit $rc
