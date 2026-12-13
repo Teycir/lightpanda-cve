@@ -6,11 +6,11 @@ Citation-ready statement of authorship and first disclosure.
 |---|---|
 | Finding | WebCodecs AudioData integer overflow → out-of-bounds read → remote process/server crash |
 | Finding ID | LP-AUDIO-01 |
-| Affected | af083c8f0e17c7bb5ce65f5a93c4b2dafbbf0242 (2026-12-13, v1.1.0-dev.13208), release builds |
+| Affected | `1.0.2` – `1.0.9-rc1`, `af083c8f0e17c7bb5ce65f5a93c4b2dafbbf0242` (2026-12-13, v1.1.0-dev.13208), nightly `1.1.0-nightly.13191+7fb792dac` |
 | Reporter | Teycir (<https://github.com/Teycir>) |
-| Public report | https://github.com/Teycir/lightpanda-cve (private until vendor contact) |
+| Public report | https://github.com/Teycir/lightpanda-cve (public since 2026-12-13T18:13:16Z, tag `v1`) |
 | Vendor notified | not yet — channel `security@lightpanda.io` (upstream `SECURITY.md`) |
-| This repository public | not yet |
+| This repository public | yes — 2026-12-13T18:13:16Z (precedes vendor contact) |
 | CVE | none assigned |
 | CNA | none contacted |
 | Advisory source | `cve-submission/advisory.md` |

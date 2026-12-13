@@ -1,0 +1,53 @@
+To: security@lightpanda.io
+From: Teycir <teycir@gmail.com>
+Subject: [Security] LP-AUDIO-01: WebCodecs AudioData integer overflow -> OOB read -> remote DoS (releases 1.0.2+, main, nightly)
+Date: Thu, 13 Dec 2026 18:35:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Hello Lightpanda security team,
+
+I am reporting a remotely triggerable denial of service in the WebCodecs
+AudioData implementation, confirmed on release builds of
+af083c8f0e17c7bb5ce65f5a93c4b2dafbbf0242 (v1.1.0-dev.13208) and on the
+current nightly binary (1.1.0-nightly.13191+7fb792dac).
+
+Summary
+-------
+Unchecked u64 multiplication in the AudioData constructor
+(numberOfFrames * numberOfChannels * bytesPerSample, AudioData.zig:92) lets
+numberOfFrames = numberOfChannels = 2^31 with an empty ArrayBuffer pass length
+validation. copyTo() then copies from data_ptr - 8 GiB; release builds
+SIGSEGV (rc 139, fault 0xfffffffdffffffff). A single page kills a shared
+`lightpanda serve` process and disconnects other CDP sessions.
+
+Affected range
+--------------
+Introduced in d800f768a (2026-10-16). Present in every tag from 1.0.2 through
+1.0.9-rc1, current main and nightly. No fixed build as of 2026-12-13.
+
+Suggested fix (tested)
+----------------------
+Checked std.math.mul for the constructor product, for Copy.byteLength(), and
+for every term of the copyTo() start offset, plus the existing pre-@memcpy
+bounds check. A patched build of the same commit passes a six-case regression
+test; vulnerable and nightly builds crash. Details and diff are in the
+advisory attached/below.
+
+Reproduction
+------------
+Standalone data: URL PoC, GDB backtrace, deterministic fault model,
+independent rebuild (20/20) and cross-session impact are in the public proof
+pack: https://github.com/Teycir/lightpanda-cve (tag v1, commit e477fd7,
+OpenTimestamps anchor in priority-anchors/).
+
+I published the proof pack before contacting you; I want to be explicit about
+that rather than imply a private period. I am not asking for an embargo, and I
+will link any CVE/GHSA you obtain.
+
+Please confirm receipt and whether you want the full report (Markdown, 35-file
+signed manifest) attached or fetched from the repository.
+
+Regards,
+Teycir
+https://github.com/Teycir

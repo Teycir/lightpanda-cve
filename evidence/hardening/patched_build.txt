@@ -1,46 +1,35 @@
-Patched build verification 2026-12-13T18:11:50Z
-base commit af083c8f0 + patch: std.math.mul x2 in AudioData.init, pre-memcpy bounds check in copyTo
+Patched build transcript (review-response revision: checked start arithmetic)
+Generated (UTC): 2026-12-13T18:29:11Z
 
-e231d1d4d6e1fa7f7fba6ec007724e35a97dd79ab8f14493df34b62088b878db  /tmp/lp-fix-bin/bin/lightpanda
-size 222322376
+Base commit: af083c8f0e17c7bb5ce65f5a93c4b2dafbbf0242
+Worktree:    /tmp/lp-fix (detached)
+Command:     zig build -Doptimize=fast -p /tmp/lp-fix2-bin   (zig 0.17.0)
+Binary:      /tmp/lp-fix2-bin/bin/lightpanda
+Size:        222323336 bytes
+sha256:      1a65015397941eba7bbdd0d2e1c2902a27ba7c8fd082029e6ddcd62e07f9817d
 
-== version
-1.1.0-dev.13208+af083c8f0
+Regression test (6 rows: constructor overflow, 2^31x2^30, zero frames,
+destination smaller than requested, planeIndex 0xFFFFFFFF, valid copy):
 
-== regression test (expect PASS)
-binary: /tmp/lp-fix-bin/bin/lightpanda
-output: RESULT:overflow:TypeError|bigprod:TypeError|zero:TypeError|sane:OK
-rc:     RC=0
-VERDICT: PASS (overflow rejected, copy in bounds)
-rc=0
+patched:    output: RESULT:overflow:TypeError|bigprod:TypeError|zero:TypeError|small:RangeError|plane:RangeError|sane:OK
+            rc: RC=0
+            VERDICT: PASS (overflow, capacity and offset bounds enforced)
 
-== unpatched release binary, same test (expect FAIL)
-binary: /tmp/lp-fast/bin/lightpanda
-output: <none>
-rc:     RC=139
-VERDICT: FAIL (process died before reporting - vulnerable build)
-rc=1
+vulnerable release /tmp/lp-fast/bin/lightpanda (0b6b45be...):
+            output: <none>
+            rc: RC=139
+            VERDICT: FAIL (process died before reporting - vulnerable build)
 
-== patched diff
-diff --git a/src/browser/webapi/webcodecs/AudioData.zig b/src/browser/webapi/webcodecs/AudioData.zig
-index 36f9bc1b2..5b5cd94a7 100644
---- a/src/browser/webapi/webcodecs/AudioData.zig
-+++ b/src/browser/webapi/webcodecs/AudioData.zig
-@@ -89,7 +89,8 @@ fn init(init_: Init, exec: *const Execution) !*AudioData {
-     if (sample_rate <= 0 or frames == 0 or channels == 0) {
-         return error.TypeError;
-     }
--    const total_size = @as(u64, frames) * channels * format.bytesPerSample();
-+    var total_size = std.math.mul(u64, @as(u64, frames), channels) catch return error.TypeError;
-+    total_size = std.math.mul(u64, total_size, format.bytesPerSample()) catch return error.TypeError;
-     const data = init_.data.bytes();
-     if (data.len < total_size) {
-         return error.TypeError;
-@@ -265,6 +266,7 @@ fn copyTo(self: *const AudioData, destination: js.AllowSharedBufferSource, optio
-             (@as(usize, copy.plane_index) * frames + copy.frame_offset) * bps
-         else
-             @as(usize, copy.frame_offset) * channels * bps;
-+        if (start > self._data.len or dest.len > self._data.len - start) return error.RangeError;
-         @memcpy(dest, self._data[start..][0..dest.len]);
-         return;
-     }
+nightly 1.1.0-nightly.13191+7fb792dac (3d7ea1b0...):
+            output: <none>
+            rc: RC=139
+            VERDICT: FAIL (process died before reporting - vulnerable build)
+
+Scope note on start arithmetic: every factor is now std.math-checked
+(plane_index*frames, +frame_offset, *bytesPerSample; interleaved
+frame_offset*channels*bps) and Copy.byteLength() is checked. For any state
+admitted by the fixed constructor the product is bounded by the backing
+allocation, so a wrap-to-small start is not reachable through the WebCodecs
+API; the guards are defence-in-depth against invariant regressions. The tests
+above exercise the reachable boundaries (destination capacity, plane index,
+constructor overflow).

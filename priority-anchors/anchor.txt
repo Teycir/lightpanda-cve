@@ -1,0 +1,10 @@
+LP-AUDIO-01 — priority anchor
+Repository: https://github.com/Teycir/lightpanda-cve
+Tag: v1
+Commit: e477fd7453069a0d36961235b343e7f5f302cab4
+Published: 2026-12-13T18:13:16Z (commit), tag pushed 2026-12-13T18:14Z
+Proof pack: lightpanda-cve-v2.zip
+sha256: d2ac81d919657c324a57bb92924d054553e6e1fbfb834f5413ac718be1ee3931
+Report sha256: d14e6208db464b18b331cdecb2024054576a25f9e69bc424f1340eaefcc240e0
+Advisory sha256: 5d63d3d79a1016730a641c07b61ec3b054e97e0583f95081c72d1685e4a58d3f
+Statement: author Teycir; finding LP-AUDIO-01; vendor not yet notified at anchor time.

@@ -35,13 +35,14 @@ report section it produced.
 | 2026-12-13T17:49:01Z | Re-verification sweep: sources, PoC sizes, 16-row matrix, shared-server kill, all digests, GPG — `ALL CHECKS PASSED` | [verify_sweep.txt](evidence/verify_sweep.txt) |
 | 2026-12-13T17:49:58Z | Proof hardening addendum: deterministic fault model, independent rebuild (20/20 crashes), serverless `data:` PoC | report §6 |
 | 2026-12-13T18:12:04Z | Review response: affected range `1.0.2`+ (`d800f768a`), nightly `7fb792dac` crash, per-deployment CVSS, patched build `e231d1d4…`, regression test | [patched_build](evidence/hardening/patched_build.txt) · [nightly](evidence/hardening/nightly_binaries.txt) · [range](cve-submission/range-verification.txt) |
-| 2026-12-13T18:13:16Z | Signed manifest (35 files), public proof pack published | [SHA256SUMS](evidence/SHA256SUMS.txt) · [signature](evidence/SHA256SUMS.txt.asc) |
+| 2026-12-13T18:13:16Z | Signed manifest (35 files), public proof pack published (vendor advisory still unsent) | [SHA256SUMS](evidence/SHA256SUMS.txt) · [signature](evidence/SHA256SUMS.txt.asc) |
+| 2026-12-13T18:31:00Z | Review corrections: every `copyTo` start term checked, 6-case regression, public/private status reconciled, OpenTimestamps anchor (4 calendars, pending Bitcoin confirmation) | [patched_build](evidence/hardening/patched_build.txt) · [VERIFY](priority-anchors/VERIFY.md) · [OTS](priority-anchors/anchor.txt.ots) |
 
 ## Vulnerability
 
 | ID | Vulnerability | Severity | CVSS 3.1 | Status |
 |---|---|---|---|---|
-| LP-AUDIO-01 | Integer overflow in `AudioData` length validation → out-of-bounds read → remote process/server crash | High | 7.5 `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` | Confirmed in lab; vendor not yet contacted |
+| LP-AUDIO-01 | Integer overflow in `AudioData` length validation → out-of-bounds read → remote process/server crash | High | 7.5 `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` | Confirmed in lab; repo public 2026-12-13T18:13Z, vendor advisory prepared |
 
 ## The bug, simply
 
@@ -199,8 +200,12 @@ Full report: [`cve-submission/report_20261213_170229.md`](cve-submission/report_
 
 ## Disclosure status
 
-Vendor channel is `security@lightpanda.io` per the upstream `SECURITY.md`
-(private report; no public issue). No message sent yet as of 2026-12-13.
+Public since 2026-12-13T18:13:16Z (this repository, tag `v1`). The vendor has
+**not** been contacted yet; the advisory to `security@lightpanda.io`
+(upstream `SECURITY.md`) is prepared but unsent. The public release therefore
+precedes vendor notification — stated here rather than implying a private
+period. Timeline: [tag and commit timestamps](#timeline),
+`priority-anchors/VERIFY.md`, and the OpenTimestamps proof.
 
 ## Evidence
 

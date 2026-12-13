@@ -11,7 +11,10 @@
   "summary": "Unchecked u64 multiply in the WebCodecs AudioData constructor lets numberOfFrames=numberOfChannels=2^31 with an empty ArrayBuffer pass length validation; copyTo() then computes a source offset from the unwrapped dimensions and reads out of bounds. One untrusted page crashes the process (SIGSEGV, rc 139) and, in `serve` mode, the shared CDP server.",
   "affected": "af083c8f0e17c7bb5ce65f5a93c4b2dafbbf0242 (2026-12-13, v1.1.0-dev.13208), release builds (-Doptimize=fast). Debug builds abort at the same expression.",
   "fix_status": "No fix recorded; HEAD af083c8f0 still affected.",
-  "cwe": [190, 125],
+  "cwe": [
+    190,
+    125
+  ],
   "findings": [
     {
       "id": "LP-AUDIO-01",
@@ -20,9 +23,12 @@
       "cvss_version": "3.1",
       "cvss_score": 7.5,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-      "cwe": [190, 125],
+      "cwe": [
+        190,
+        125
+      ],
       "cve": null,
-      "status": "Confirmed in lab; vendor not yet contacted",
+      "status": "Confirmed in lab; repository public 2026-12-13T18:13Z, vendor advisory prepared but unsent",
       "note": "Availability only; no confidentiality or integrity impact demonstrated."
     }
   ],
@@ -31,18 +37,33 @@
     "status": "None assigned. Do not infer."
   },
   "related_cves": [],
-  "disclosure": "Vendor channel: security@lightpanda.io per upstream SECURITY.md. No message sent yet as of 2026-12-13.",
-  "status": "Draft pack, private until vendor contact.",
+  "disclosure": "Repository public since 2026-12-13T18:13:16Z (tag v1) before vendor contact. Vendor channel: security@lightpanda.io per upstream SECURITY.md; message prepared, not yet sent as of 2026-12-13.",
+  "status": "Public proof pack published; vendor advisory pending.",
   "notes": [],
   "files": {
     "readme": "README.md",
-    "reports": ["cve-submission/report_20261213_170229.md"],
-    "status_records": ["PRIORITY.md"],
-    "poc": ["pocs/"],
-    "evidence": ["evidence/"],
-    "submission": ["cve-submission/", "submission/"],
-    "disclosure": ["disclosure/"],
+    "reports": [
+      "cve-submission/report_20261213_170229.md"
+    ],
+    "status_records": [
+      "PRIORITY.md"
+    ],
+    "poc": [
+      "pocs/"
+    ],
+    "evidence": [
+      "evidence/"
+    ],
+    "submission": [
+      "cve-submission/",
+      "submission/"
+    ],
+    "disclosure": [
+      "disclosure/"
+    ],
     "assigned_cve_records": [],
-    "checksums": ["evidence/SHA256SUMS.txt"]
+    "checksums": [
+      "evidence/SHA256SUMS.txt"
+    ]
   }
 }
