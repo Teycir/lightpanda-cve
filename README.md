@@ -24,11 +24,18 @@ the Lightpanda headless browser. Reproduced on a release build
 
 ## Timeline
 
+Chronological index of the engagement; each row links the proof artifact or the
+report section it produced.
+
 | UTC | Event | Proof |
 |---|---|---|
 | 2026-12-13T17:02:33Z | Release build (`mode: fast`): payload page kills the process, `rc=139`, `address: 0xfffffffdffffffff` (3/3 runs) | [release_segv](evidence/release_segv.txt) · [repeat](evidence/crash_repeat.txt) |
 | 2026-12-13T17:02:38Z | Debug build aborts inside the same expression: `reason: integer overflow`, `AudioData.zig:92` | [panic](evidence/debug_overflow_panic.txt) |
 | 2026-12-13T17:02:58Z | `lightpanda serve` + CDP: one `Page.navigate` kills the shared server; `/json/version` refused afterwards | [transcript](evidence/cdp_dos_transcript.txt) · [server log](evidence/serve_crash.log) · [probe](evidence/after_crash_probe.txt) |
+| 2026-12-13T17:49:01Z | Re-verification sweep: sources, PoC sizes, 16-row matrix, shared-server kill, all digests, GPG — `ALL CHECKS PASSED` | [verify_sweep.txt](evidence/verify_sweep.txt) |
+| 2026-12-13T17:49:58Z | Proof hardening addendum: deterministic fault model, independent rebuild (20/20 crashes), serverless `data:` PoC | report §6 |
+| 2026-12-13T18:12:04Z | Review response: affected range `1.0.2`+ (`d800f768a`), nightly `7fb792dac` crash, per-deployment CVSS, patched build `e231d1d4…`, regression test | [patched_build](evidence/hardening/patched_build.txt) · [nightly](evidence/hardening/nightly_binaries.txt) · [range](cve-submission/range-verification.txt) |
+| 2026-12-13T18:13:16Z | Signed manifest (35 files), public proof pack published | [SHA256SUMS](evidence/SHA256SUMS.txt) · [signature](evidence/SHA256SUMS.txt.asc) |
 
 ## Vulnerability
 
