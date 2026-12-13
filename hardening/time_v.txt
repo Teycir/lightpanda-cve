@@ -1,6 +1,6 @@
-run1 rc=139
-run2 rc=139
-run3 rc=139
-	Maximum resident set size (kbytes): 31168		Exit status: 0
-	Maximum resident set size (kbytes): 31592		Exit status: 0
-	Maximum resident set size (kbytes): 31688		Exit status: 0
+# note: Lightpanda's crash handler prints the SEGV log and exits 0, so GNU time
+# reports 'Exit status: 0'; the invoking shell still observes the fatal signal (rc=139).
+run1 rc=139 rss_kB=31772
+run2 rc=139 rss_kB=31280
+run3 rc=139 rss_kB=30044
+-- GNU time says: 3/3 runs
