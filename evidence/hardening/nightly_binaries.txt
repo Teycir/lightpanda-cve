@@ -1,0 +1,21 @@
+Nightly binary verification 2026-12-13T18:11:52Z
+asset: https://github.com/lightpanda-io/browser/releases/download/nightly/lightpanda-x86_64-linux
+asset updated_at: 2026-12-13T02:34:58Z
+3d7ea1b0c2934cb980277722e252e1df7878df96c5626c5f7ed5535c5313959c  /tmp/lp-nightly
+size 78083400
+
+== version
+1.1.0-nightly.13191+7fb792dac
+
+== reproduce.sh
+crash run3: PASS rc=139 address: 0xfffffffdffffffff
+control (no copyTo): PASS rc=0 title=OK
+reject 2^31x2^30: PASS rc=0 title=REJECTED TypeError
+VERDICT: PASS - LP-AUDIO-01 reproduced (empty 2^62-sample AudioData, OOB read at data_ptr-8GiB)
+
+== regression test
+output: <none>
+rc:     RC=139
+VERDICT: FAIL (process died before reporting - vulnerable build)
+
+commit 7fb792dac is an ancestor of af083c8f0; zero commits to AudioData.zig between them.

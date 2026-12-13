@@ -203,3 +203,26 @@ with `sha256sum -c evidence/SHA256SUMS.txt`.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Affected range
+
+Introduced in `d800f768a` (2026-10-16, "webapi: webcodecs"). Confirmed in every
+release tag from `1.0.2` through `1.0.9-rc1`, current `main` (`af083c8f0`) and the
+current nightly binary (`1.1.0-nightly.13191+7fb792dac`, sha256
+`3d7ea1b0…`) — all crash under the same PoC. No fixed build as of 2026-12-13.
+Details: `cve-submission/range-verification.txt`.
+
+## Fix and regression test
+
+`cve-submission/advisory.md` carries the minimal diff: `std.math.mul` for both
+constructor factors plus a pre-`@memcpy` bounds check. Patched build from
+`af083c8f0` (`e231d1d4…`) passes:
+
+```
+./regression/audio_overflow_test.sh <lightpanda-binary>
+# patched:   RESULT:overflow:TypeError|bigprod:TypeError|zero:TypeError|sane:OK -> PASS
+# vulnerable: process dies (SIGSEGV rc=139) -> FAIL
+```
+
+`evidence/hardening/patched_build.txt` and `nightly_binaries.txt` hold the
+transcripts.

@@ -1,0 +1,46 @@
+Patched build verification 2026-12-13T18:11:50Z
+base commit af083c8f0 + patch: std.math.mul x2 in AudioData.init, pre-memcpy bounds check in copyTo
+
+e231d1d4d6e1fa7f7fba6ec007724e35a97dd79ab8f14493df34b62088b878db  /tmp/lp-fix-bin/bin/lightpanda
+size 222322376
+
+== version
+1.1.0-dev.13208+af083c8f0
+
+== regression test (expect PASS)
+binary: /tmp/lp-fix-bin/bin/lightpanda
+output: RESULT:overflow:TypeError|bigprod:TypeError|zero:TypeError|sane:OK
+rc:     RC=0
+VERDICT: PASS (overflow rejected, copy in bounds)
+rc=0
+
+== unpatched release binary, same test (expect FAIL)
+binary: /tmp/lp-fast/bin/lightpanda
+output: <none>
+rc:     RC=139
+VERDICT: FAIL (process died before reporting - vulnerable build)
+rc=1
+
+== patched diff
+diff --git a/src/browser/webapi/webcodecs/AudioData.zig b/src/browser/webapi/webcodecs/AudioData.zig
+index 36f9bc1b2..5b5cd94a7 100644
+--- a/src/browser/webapi/webcodecs/AudioData.zig
++++ b/src/browser/webapi/webcodecs/AudioData.zig
+@@ -89,7 +89,8 @@ fn init(init_: Init, exec: *const Execution) !*AudioData {
+     if (sample_rate <= 0 or frames == 0 or channels == 0) {
+         return error.TypeError;
+     }
+-    const total_size = @as(u64, frames) * channels * format.bytesPerSample();
++    var total_size = std.math.mul(u64, @as(u64, frames), channels) catch return error.TypeError;
++    total_size = std.math.mul(u64, total_size, format.bytesPerSample()) catch return error.TypeError;
+     const data = init_.data.bytes();
+     if (data.len < total_size) {
+         return error.TypeError;
+@@ -265,6 +266,7 @@ fn copyTo(self: *const AudioData, destination: js.AllowSharedBufferSource, optio
+             (@as(usize, copy.plane_index) * frames + copy.frame_offset) * bps
+         else
+             @as(usize, copy.frame_offset) * channels * bps;
++        if (start > self._data.len or dest.len > self._data.len - start) return error.RangeError;
+         @memcpy(dest, self._data[start..][0..dest.len]);
+         return;
+     }

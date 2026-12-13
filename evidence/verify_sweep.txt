@@ -1,20 +1,20 @@
 == environment
-[2026-12-13T17:51:04Z] uname: Linux 6.14.0-37-generic
-[2026-12-13T17:51:04Z] binary: /tmp/lp-fast/bin/lightpanda
-2026-12-13T17:51:04Z version: 1.1.0-dev.13208+af083c8f0
-[2026-12-13T17:51:04Z] binary sha256: 0b6b45be94f776a40539afaa4912b7876a15fa4ae556deeaf16cebf978e592e4
+[2026-12-13T18:12:46Z] uname: Linux 6.14.0-37-generic
+[2026-12-13T18:12:46Z] binary: /tmp/lp-fast/bin/lightpanda
+2026-12-13T18:12:46Z version: 1.1.0-dev.13208+af083c8f0
+[2026-12-13T18:12:46Z] binary sha256: 0b6b45be94f776a40539afaa4912b7876a15fa4ae556deeaf16cebf978e592e4
 == source provenance
-[2026-12-13T17:51:04Z] OK   source HEAD == af083c8f0e17c7bb5ce65f5a93c4b2dafbbf0242
-[2026-12-13T17:51:04Z] OK   source tree clean
-[2026-12-13T17:51:04Z] line 92:     const total_size = @as(u64, frames) * channels * format.bytesPerSample();
-[2026-12-13T17:51:04Z] line 94:     if (data.len < total_size) {
-[2026-12-13T17:51:04Z] line 107:     }, data[0..@intCast(total_size)], exec.page);
-[2026-12-13T17:51:04Z] line 197:         return self.element_count * self.format.bytesPerSample();
-[2026-12-13T17:51:04Z] line 264:         const start: usize = if (source_format.isPlanar())
-[2026-12-13T17:51:04Z] line 268:         @memcpy(dest, self._data[start..][0..dest.len]);
+[2026-12-13T18:12:46Z] OK   source HEAD == af083c8f0e17c7bb5ce65f5a93c4b2dafbbf0242
+[2026-12-13T18:12:46Z] OK   source tree clean
+[2026-12-13T18:12:46Z] line 92:     const total_size = @as(u64, frames) * channels * format.bytesPerSample();
+[2026-12-13T18:12:46Z] line 94:     if (data.len < total_size) {
+[2026-12-13T18:12:46Z] line 107:     }, data[0..@intCast(total_size)], exec.page);
+[2026-12-13T18:12:46Z] line 197:         return self.element_count * self.format.bytesPerSample();
+[2026-12-13T18:12:46Z] line 264:         const start: usize = if (source_format.isPlanar())
+[2026-12-13T18:12:46Z] line 268:         @memcpy(dest, self._data[start..][0..dest.len]);
 == PoC files
-[2026-12-13T17:51:04Z] OK   pocs/audiocrash.html lines=6 bytes=324
-[2026-12-13T17:51:04Z] OK   pocs/minimal.txt bytes=239
+[2026-12-13T18:12:46Z] OK   pocs/audiocrash.html lines=6 bytes=324
+[2026-12-13T18:12:46Z] OK   pocs/minimal.txt bytes=239
 == end-to-end reproduction (data: URL, no server)
 binary:  /tmp/lp-fast/bin/lightpanda
 version: 1.1.0-dev.13208+af083c8f0
@@ -24,7 +24,7 @@ crash run3: PASS rc=139 address: 0xfffffffdffffffff
 control (no copyTo): PASS rc=0 title=OK
 reject 2^31x2^30: PASS rc=0 title=REJECTED TypeError
 VERDICT: PASS - LP-AUDIO-01 reproduced (empty 2^62-sample AudioData, OOB read at data_ptr-8GiB)
-[2026-12-13T17:51:08Z] OK   reproduce.sh PASS
+[2026-12-13T18:12:50Z] OK   reproduce.sh PASS
 == arithmetic matrix (2 runs per row, self-verifying)
 control_ok run1 rc=0 addr=- title=COPIED 00000000 expect=rc=0 COPIED verdict=PASS
 control_ok run2 rc=0 addr=- title=COPIED 00000000 expect=rc=0 COPIED verdict=PASS
@@ -44,13 +44,13 @@ crash_offset2 run1 rc=139 addr=0x7 title=- expect=rc=139 0x7 verdict=PASS
 crash_offset2 run2 rc=139 addr=0x7 title=- expect=rc=139 0x7 verdict=PASS
 fault address model: addr = (0xffffffffffffffff + (plane*2^31 + offset)*4) mod 2^64
 MATRIX: PASS 16/16
-[2026-12-13T17:51:21Z] OK   matrix: all rows match the model
+[2026-12-13T18:13:04Z] OK   matrix: all rows match the model
 == shared server (2 cycles)
-[2026-12-13T17:51:25Z] OK   serve: 2/2 SIGSEGV kills
-[2026-12-13T17:51:25Z] OK   serve: idle victim attached in both cycles
-[2026-12-13T17:51:25Z] OK   serve: /json/version refused after kill
+[2026-12-13T18:13:08Z] OK   serve: 2/2 SIGSEGV kills
+[2026-12-13T18:13:08Z] OK   serve: idle victim attached in both cycles
+[2026-12-13T18:13:08Z] OK   serve: /json/version refused after kill
 == integrity
-[2026-12-13T17:51:25Z] OK   SHA256SUMS.txt verifies
-[2026-12-13T17:51:25Z] OK   signature verifies
+[2026-12-13T18:13:08Z] OK   SHA256SUMS.txt verifies
+[2026-12-13T18:13:08Z] OK   signature verifies
 == verdict
-[2026-12-13T17:51:25Z] ALL CHECKS PASSED
+[2026-12-13T18:13:08Z] ALL CHECKS PASSED
