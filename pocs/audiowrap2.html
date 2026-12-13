@@ -1,0 +1,8 @@
+<!doctype html><title>t</title><body><script>
+let out=[];
+try{
+  const a=new AudioData({format:'f32-planar',sampleRate:8000,numberOfFrames:2147483648,numberOfChannels:2147483648,timestamp:0,data:new ArrayBuffer(0)});
+  out.push('ACCEPTED frames='+a.numberOfFrames+' ch='+a.numberOfChannels+' duration='+a.duration+' allocPlane0='+a.allocationSize({planeIndex:0,frameCount:1})+' allocPlaneMax='+a.allocationSize({planeIndex:2147483647,frameCount:1}));
+}catch(e){out.push('ERR '+e.name+': '+e.message)}
+document.title=out.join(' | ');
+</script></body>

@@ -1,0 +1,40 @@
+INFO  frame : navigation start . . . . . . . . . . . .  page=1 [+0ms]
+      url = http://127.0.0.1:8099/audiocrash.html
+      method = GET
+      reason = address_bar
+      body = false
+      type = root
+
+INFO  browser : executing script . . . . . . . . . . .  page=1 [+2ms]
+      src = http://127.0.0.1:8099/audiocrash.html
+      kind = javascript
+
+
+Lightpanda has crashed. Please report the issue:
+https://github.com/lightpanda-io/browser/issues
+or let us know on discord: https://discord.gg/g24PtgD6
+
+reason: integer overflow
+OS: linux
+mode: debug
+version: 1.1.0-dev.13208+af083c8f0
+page: 1
+url: http://127.0.0.1:8099/audiocrash.html
+source: global
+/home/teycir/audit/browser/src/browser/webapi/webcodecs/AudioData.zig:92:52: 0x4aa0830 in init (lightpanda.zig)
+    const total_size = @as(u64, frames) * channels * format.bytesPerSample();
+                                                   ^
+/home/teycir/audit/browser/src/browser/js/Caller.zig:185:5: 0x4aa109d in _constructor__func_36198 (lightpanda.zig)
+    const res = @call(.auto, func, args);
+    ^
+/home/teycir/audit/browser/src/browser/js/Caller.zig:171:22: 0x4aa1644 in constructor__func_36195 (lightpanda.zig)
+    self._constructor(func, info, opts) catch |err| {
+                     ^
+/home/teycir/audit/browser/src/browser/js/bridge.zig:125:39: 0x4a9c91f in wrap (lightpanda.zig)
+                    caller.constructor(T, func, handle.?, .{
+                                      ^
+???:?:?: 0x7a076caa2486 in _ZN2v88internal25FunctionCallbackArguments15CallOrConstructEPNS0_7IsolateENS0_6TaggedINS0_20FunctionTemplateInfoEEEb (/home/teycir/audit/browser/.lp-cache/prebuilt-v8/v0.6.4/libc_v8.so)
+???:?:?: 0x7a076caa181b in _ZN2v88internal26Builtin_HandleApiConstructEiPmPNS0_7IsolateE (/home/teycir/audit/browser/.lp-cache/prebuilt-v8/v0.6.4/libc_v8.so)
+???:?:?: 0x7a076eb279b5 in Builtins_CEntry_Return1_ArgvOnStack_BuiltinExit (/home/teycir/audit/browser/.lp-cache/prebuilt-v8/v0.6.4/libc_v8.so)
+Unwind error at address `/home/teycir/audit/browser/.lp-cache/prebuilt-v8/v0.6.4/libc_v8.so:0x7a076eb279b5` (unwind info unavailable), stopping trace early
+timeout: la commande surveillée a renvoyé un core dump

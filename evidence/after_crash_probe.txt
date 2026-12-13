@@ -1,0 +1,4 @@
+# 2026-12-13T17:03:42Z probe after crash
+$ curl -sS -m 3 http://127.0.0.1:9222/json/version
+curl: (7) Failed to connect to 127.0.0.1 port 9222 after 0 ms: Couldn't connect to server
+curl_rc=7

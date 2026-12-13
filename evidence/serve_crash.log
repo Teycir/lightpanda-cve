@@ -1,0 +1,15 @@
+$time=1797181374588 $scope=note $level=note $msg="server running" address=127.0.0.1:9222 max_connections=16120 max_browser_connections=16
+
+Lightpanda fatal signal: SEGV (11)
+version: 1.1.0-dev.13208+af083c8f0
+OS: linux
+mode: fast
+code: 1
+address: 0xfffffffdffffffff
+crash_handler.handleFatalSignal: 0x357fcd0
+pc: 0x79223b588a55
+fp: 0x792217ffb920
+sp: 0x792217ffb818
+backtrace: 0x79223b588a55 0x5300169 0x52fe804 0x52fb85c 0x52fb5ab 0x3a7b37a 0x3a7b632 0x3894524 0x2a644d0 0x2a6dc3e 0x2bbc00f 0x585ad78
+page: 1
+url: http://127.0.0.1:8099/audiocrash.html

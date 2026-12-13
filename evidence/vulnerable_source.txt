@@ -1,0 +1,66 @@
+=== git ===
+af083c8f0e17c7bb5ce65f5a93c4b2dafbbf0242
+2026-12-13T14:48:53+01:00 Merge pull request #5119 from lightpanda-io/scrub-lp-env-echo
+
+=== AudioData.zig:86-110 ===
+    }
+    const sample_rate: f32 = @floatCast(init_.sampleRate);
+
+    if (sample_rate <= 0 or frames == 0 or channels == 0) {
+        return error.TypeError;
+    }
+    const total_size = @as(u64, frames) * channels * format.bytesPerSample();
+    const data = init_.data.bytes();
+    if (data.len < total_size) {
+        return error.TypeError;
+    }
+
+    const transfer: common.Transfer = .{ .buffers = init_.transfer };
+    try transfer.check();
+
+    const self = try create(.{
+        .format = format,
+        .sample_rate = sample_rate,
+        .number_of_frames = frames,
+        .number_of_channels = channels,
+        .timestamp = timestamp,
+    }, data[0..@intCast(total_size)], exec.page);
+    errdefer self.deinit(exec.page.group);
+
+    try transfer.detach();
+
+=== AudioData.zig:190-200 ===
+    format: Format,
+    plane_index: u32,
+    frame_offset: u32,
+    frame_count: u32,
+    element_count: u64,
+
+    fn byteLength(self: Copy) u64 {
+        return self.element_count * self.format.bytesPerSample();
+    }
+};
+
+
+=== AudioData.zig:248-268 ===
+fn copyTo(self: *const AudioData, destination: js.AllowSharedBufferSource, options: CopyToOptions) !void {
+    const copy = try self.computeCopy(options);
+    const byte_length = copy.byteLength();
+    const destination_bytes = destination.bytes();
+    if (byte_length > destination_bytes.len) {
+        return error.RangeError;
+    }
+
+    const source_format = self._format.?;
+    const channels = self._number_of_channels;
+    const frames = self._number_of_frames;
+    const dest = destination_bytes[0..@intCast(byte_length)];
+
+    // Same format, and the copied range is contiguous in the source.
+    if (source_format == copy.format) {
+        const bps = source_format.bytesPerSample();
+        const start: usize = if (source_format.isPlanar())
+            (@as(usize, copy.plane_index) * frames + copy.frame_offset) * bps
+        else
+            @as(usize, copy.frame_offset) * channels * bps;
+        @memcpy(dest, self._data[start..][0..dest.len]);
