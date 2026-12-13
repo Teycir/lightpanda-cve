@@ -34,11 +34,14 @@
   ],
   "cve": {
     "ids": [],
-    "status": "None assigned. Do not infer."
+    "status": "None assigned. Do not infer.",
+    "cna": "VulnCheck",
+    "cna_request_id": "236dff0e-2aaa-4cf3-bf4d-996f16cbbff2",
+    "submitted": "2026-12-13T18:43:00Z"
   },
   "related_cves": [],
   "disclosure": "Public repo 2026-12-13T18:13:16Z; vendor notified 2026-12-13T18:35:49Z via security@lightpanda.io. No embargo requested. Sent email archived at disclosure/sent/2026-12-13_183549Z_lightpanda-security.eml.",
-  "status": "Public proof pack published; vendor notified, awaiting response.",
+  "status": "Public proof pack published; vendor notified; VulnCheck CNA submission in progress (disclosure handled by VulnCheck).",
   "notes": [],
   "files": {
     "readme": "README.md",

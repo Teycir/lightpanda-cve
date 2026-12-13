@@ -38,6 +38,7 @@ report section it produced.
 | 2026-12-13T18:13:16Z | Signed manifest (35 files), public proof pack published (vendor advisory still unsent) | [SHA256SUMS](evidence/SHA256SUMS.txt) · [signature](evidence/SHA256SUMS.txt.asc) |
 | 2026-12-13T18:31:00Z | Review corrections: every `copyTo` start term checked, 6-case regression, public/private status reconciled, OpenTimestamps anchor (4 calendars, pending Bitcoin confirmation) | [patched_build](evidence/hardening/patched_build.txt) · [VERIFY](priority-anchors/VERIFY.md) · [OTS](priority-anchors/anchor.txt.ots) |
 | 2026-12-13T18:35:49Z | Vendor notified: report emailed to `security@lightpanda.io` from `teycir@protonmail.com`; message-id `<9ltf5sgHgQCjXMaH…@protonmail.com>` | [sent email](disclosure/sent/2026-12-13_183549Z_lightpanda-security.eml) · [contact log](disclosure/contact-log.md) |
+| 2026-12-13T18:43:00Z | Submitted to VulnCheck (CNA); request ID `236dff0e-2aaa-4cf3-bf4d-996f16cbbff2`; VulnCheck coordinates disclosure | [submission](submission/vulncheck/timeline.md) |
 
 ## Vulnerability
 

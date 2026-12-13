@@ -12,7 +12,7 @@ Citation-ready statement of authorship and first disclosure.
 | Vendor notified | yes — `security@lightpanda.io`, 2026-12-13T18:35:49Z (email archived in `disclosure/sent/`) |
 | This repository public | yes — 2026-12-13T18:13:16Z (precedes vendor contact) |
 | CVE | none assigned |
-| CNA | none contacted |
+| CNA | VulnCheck — request `236dff0e-2aaa-4cf3-bf4d-996f16cbbff2` submitted 2026-12-13T18:43:00Z; VulnCheck coordinates disclosure |
 | Advisory source | `cve-submission/advisory.md` |
 
 ## Basis for priority
