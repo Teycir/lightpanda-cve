@@ -37,8 +37,8 @@
     "status": "None assigned. Do not infer."
   },
   "related_cves": [],
-  "disclosure": "Repository public since 2026-12-13T18:13:16Z (tag v1) before vendor contact. Vendor channel: security@lightpanda.io per upstream SECURITY.md; message prepared, not yet sent as of 2026-12-13.",
-  "status": "Public proof pack published; vendor advisory pending.",
+  "disclosure": "Public repo 2026-12-13T18:13:16Z; vendor notified 2026-12-13T18:35:49Z via security@lightpanda.io. No embargo requested. Sent email archived at disclosure/sent/2026-12-13_183549Z_lightpanda-security.eml.",
+  "status": "Public proof pack published; vendor notified, awaiting response.",
   "notes": [],
   "files": {
     "readme": "README.md",

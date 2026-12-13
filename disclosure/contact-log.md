@@ -5,10 +5,14 @@ Channel: `security@lightpanda.io` per upstream `SECURITY.md` ("DO NOT file a pub
 
 | # | Contact | Address | Purpose | Status | Date (UTC) | Reference |
 |---|---------|---------|---------|--------|------------|-----------|
-| 1 | Lightpanda security | `security@lightpanda.io` | Vendor notice + advisory + evidence package | not sent | — | [advisory](../cve-submission/advisory.md) |
+| 1 | Lightpanda security | `security@lightpanda.io` | Vendor notice + advisory + evidence package | **sent** | 2026-12-13T18:35:49Z | [sent email](sent/2026-12-13_183549Z_lightpanda-security.eml) · [advisory](../cve-submission/advisory.md) |
 | 2 | Public | https://github.com/Teycir/lightpanda-cve | Proof pack + tag `v1` | published before vendor notice | 2026-12-13T18:13:16Z | [tag](https://github.com/Teycir/lightpanda-cve/releases/tag/v1) |
 
 ## Sent package
 
-- Vendor email: not sent yet. Prepared draft: `disclosure/drafts/` (no SMTP credentials in this environment).
+- Sent 2026-12-13T18:35:49Z to `security@lightpanda.io` from `teycir@protonmail.com`.
+  Archived: `sent/2026-12-13_183549Z_lightpanda-security.eml`
+  (sha256 `3edee631fdbf368baa4a356e9344113142f4e62d0519f2cd3cbc79cda24224e2`,
+  message-id `<9ltf5sgHgQCjXMaH_4g7BHfmyUcFT_2BS1aOSW_bA4ud88c4BKA-zJ_V201epcXY-6u9A5g37eCpRvet-v_ecQyycp4_kYiPQqBeYly9vlk=@protonmail.com>`).
 - Public repo published 2026-12-13T18:13:16Z, acknowledged in README/advisory.
+- Note: public release preceded vendor notification by 22 minutes; disclosed as such.

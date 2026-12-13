@@ -37,6 +37,7 @@ report section it produced.
 | 2026-12-13T18:12:04Z | Review response: affected range `1.0.2`+ (`d800f768a`), nightly `7fb792dac` crash, per-deployment CVSS, patched build `e231d1d4…`, regression test | [patched_build](evidence/hardening/patched_build.txt) · [nightly](evidence/hardening/nightly_binaries.txt) · [range](cve-submission/range-verification.txt) |
 | 2026-12-13T18:13:16Z | Signed manifest (35 files), public proof pack published (vendor advisory still unsent) | [SHA256SUMS](evidence/SHA256SUMS.txt) · [signature](evidence/SHA256SUMS.txt.asc) |
 | 2026-12-13T18:31:00Z | Review corrections: every `copyTo` start term checked, 6-case regression, public/private status reconciled, OpenTimestamps anchor (4 calendars, pending Bitcoin confirmation) | [patched_build](evidence/hardening/patched_build.txt) · [VERIFY](priority-anchors/VERIFY.md) · [OTS](priority-anchors/anchor.txt.ots) |
+| 2026-12-13T18:35:49Z | Vendor notified: report emailed to `security@lightpanda.io` from `teycir@protonmail.com`; message-id `<9ltf5sgHgQCjXMaH…@protonmail.com>` | [sent email](disclosure/sent/2026-12-13_183549Z_lightpanda-security.eml) · [contact log](disclosure/contact-log.md) |
 
 ## Vulnerability
 
@@ -200,12 +201,12 @@ Full report: [`cve-submission/report_20261213_170229.md`](cve-submission/report_
 
 ## Disclosure status
 
-Public since 2026-12-13T18:13:16Z (this repository, tag `v1`). The vendor has
-**not** been contacted yet; the advisory to `security@lightpanda.io`
-(upstream `SECURITY.md`) is prepared but unsent. The public release therefore
-precedes vendor notification — stated here rather than implying a private
-period. Timeline: [tag and commit timestamps](#timeline),
-`priority-anchors/VERIFY.md`, and the OpenTimestamps proof.
+- Public proof pack: 2026-12-13T18:13:16Z (this repository, tag `v1`).
+- Vendor notified: 2026-12-13T18:35:49Z — email to `security@lightpanda.io`
+  (upstream `SECURITY.md`), archived verbatim as
+  [`disclosure/sent/2026-12-13_183549Z_lightpanda-security.eml`](disclosure/sent/2026-12-13_183549Z_lightpanda-security.eml).
+  Message-ID `<9ltf5sgHgQCjXMaH_4g7BHfmyUcFT_2BS1aOSW_bA4ud88c4BKA-zJ_V201epcXY-6u9A5g37eCpRvet-v_ecQyycp4_kYiPQqBeYly9vlk=@protonmail.com>`.
+- Order: public release preceded vendor notification; stated as such, no embargo requested.
 
 ## Evidence
 
