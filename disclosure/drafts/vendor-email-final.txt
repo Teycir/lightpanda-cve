@@ -1,0 +1,82 @@
+To: <maintainer security address>
+Subject: [Security] Remote DoS in WebCodecs AudioData: integer overflow -> OOB read (1.0.2+, main, nightly)
+
+Hello Lightpanda maintainers,
+
+I am reporting a remotely triggerable denial of service in the WebCodecs
+AudioData implementation. It is confirmed on release builds of
+af083c8f0e17c7bb5ce65f5a93c4b2dafbbf0242 (v1.1.0-dev.13208) and on the
+current nightly (1.1.0-nightly.13191+7fb792dac). Availability only: no
+memory disclosure or RCE was achieved.
+
+Root cause
+----------
+src/browser/webapi/webcodecs/AudioData.zig:92
+
+    const total_size = @as(u64, frames) * channels * format.bytesPerSample();
+
+Unchecked u64 multiplication. numberOfFrames = numberOfChannels = 2^31 with an
+empty ArrayBuffer wraps to 0 and passes the length check at :94. copyTo() then
+computes an in-bounds-looking byte_length (4) but a source offset of
+data_ptr - 8 GiB and executes @memcpy at :268.
+
+Minimal page (fetch it or navigate to it; one page is enough):
+
+    data:text/html,<body><script>
+    new AudioData({format:"f32-planar",sampleRate:8000,
+      numberOfFrames:2147483648,numberOfChannels:2147483648,
+      timestamp:0,data:new ArrayBuffer(0)})
+      .copyTo(new ArrayBuffer(4),{planeIndex:2147483647,frameCount:1});
+    </script>
+
+Observed: release builds SIGSEGV, rc 139, fault address 0xfffffffdffffffff
+(data_ptr - 8 GiB). A single Page.navigate through CDP kills a shared
+`lightpanda serve` process and disconnects idle sessions on the same server;
+/json/version is refused afterwards. GDB shows the fault inside copyTo -> @memcpy.
+
+Affected range
+--------------
+Introduced in d800f768a (2026-10-16, "webapi: webcodecs"); the expression has
+not changed since. Confirmed vulnerable: every tag from 1.0.2 through
+1.0.9-rc1, current main (== origin/main), and the nightly above. No fixed
+build as of 2026-12-13.
+
+Suggested fix (built and tested here)
+-------------------------------------
+Checked arithmetic for the constructor product, Copy.byteLength(), and every
+term of the copyTo start offset (planar and interleaved), plus the existing
+pre-@memcpy bounds check. Diff:
+
+    -    const total_size = @as(u64, frames) * channels * format.bytesPerSample();
+    +    var total_size = std.math.mul(u64, @as(u64, frames), channels) catch return error.TypeError;
+    +    total_size = std.math.mul(u64, total_size, format.bytesPerSample()) catch return error.TypeError;
+    ...
+    +        if (start > self._data.len or dest.len > self._data.len - start) return error.RangeError;
+             @memcpy(dest, self._data[start..][0..dest.len]);
+
+with std.math.mul/add for plane_index*frames, +frame_offset, *bytesPerSample and
+frame_offset*channels*bps, and a checked byteLength(). A patched build of the
+same commit (sha256 1a650153...f9817d) passes a 6-case regression test
+(constructor overflow, 2^31x2^30, zero frames, undersized destination, invalid
+planeIndex, valid copy); vulnerable and nightly builds crash on the same test.
+
+Evidence and disclosure status
+------------------------------
+Proof pack: https://github.com/Teycir/lightpanda-cve (tag v1.2, commit 1a06c0a)
+- standalone data: URL PoC, deterministic fault model, GDB backtrace
+- independent rebuild: 20/20 identical crashes
+- cross-session CDP impact transcript
+- affected-version archaeology and nightly verification
+- patch, regression test, report, signed SHA-256 manifest
+- OpenTimestamps anchor: priority-anchors/anchor.txt.ots
+
+I published the proof pack before contacting you; saying so explicitly rather
+than implying a private period. I am not asking for an embargo and will link
+any CVE/GHSA you assign.
+
+Please confirm receipt and tell me your preferred format if you want the
+report/manifest attached rather than fetched from the repository.
+
+Regards,
+Teycir
+https://github.com/Teycir
