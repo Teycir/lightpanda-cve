@@ -39,12 +39,15 @@ report section it produced.
 | 2026-12-13T18:31:00Z | Review corrections: every `copyTo` start term checked, 6-case regression, public/private status reconciled, OpenTimestamps anchor (4 calendars, pending Bitcoin confirmation) | [patched_build](evidence/hardening/patched_build.txt) · [VERIFY](priority-anchors/VERIFY.md) · [OTS](priority-anchors/anchor.txt.ots) |
 | 2026-12-13T18:35:49Z | Vendor notified: report emailed to `security@lightpanda.io` from `teycir@protonmail.com`; message-id `<9ltf5sgHgQCjXMaH…@protonmail.com>` | [sent email](disclosure/sent/2026-12-13_183549Z_lightpanda-security.eml) · [contact log](disclosure/contact-log.md) |
 | 2026-12-13T18:43:00Z | Submitted to VulnCheck (CNA); request ID `236dff0e-2aaa-4cf3-bf4d-996f16cbbff2`; VulnCheck coordinates disclosure | [submission](submission/vulncheck/timeline.md) |
+| 2026-12-14T22:28:14Z | Upstream fix merged: [PR #5149](https://github.com/lightpanda-io/browser/pull/5149) (`15635f455a`) adds `byteSize()` with `std.math.mul` in `AudioData.zig` | [PR #5149](https://github.com/lightpanda-io/browser/pull/5149) |
+| 2026-12-16T11:24:37Z | Upstream `1.0.10-rc1` (`eced51f07`) published (106 commits ahead of PR #5149); vendor confirmed fix on nightly, `1.0.10` & advisory pending | [1.0.10-rc1](https://github.com/lightpanda-io/browser/releases/tag/1.0.10-rc1) |
+| 2026-12-16T14:22:00Z | Fix independently verified on `1.0.10-rc1.13365+eced51f07` (`4786e80e…`): `regression/audio_overflow_test.sh` `PASS` (`rc=0`) + edge-case sweep | [regression](regression/audio_overflow_test.sh) |
 
 ## Vulnerability
 
 | ID | Vulnerability | Severity | CVSS 3.1 | Status |
 |---|---|---|---|---|
-| LP-AUDIO-01 | Integer overflow in `AudioData` length validation → out-of-bounds read → remote process/server crash | High | 7.5 `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` | Confirmed in lab; repo public 2026-12-13T18:13Z, vendor advisory prepared |
+| LP-AUDIO-01 | Integer overflow in `AudioData` length validation → out-of-bounds read → remote process/server crash | High | 7.5 `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` | Fixed upstream in [PR #5149](https://github.com/lightpanda-io/browser/pull/5149); verified on `1.0.10-rc1`; awaiting `1.0.10` & vendor advisory |
 
 ## The bug, simply
 
@@ -208,6 +211,7 @@ Full report: [`cve-submission/report_20261213_170229.md`](cve-submission/report_
   [`disclosure/sent/2026-12-13_183549Z_lightpanda-security.eml`](disclosure/sent/2026-12-13_183549Z_lightpanda-security.eml).
   Message-ID `<9ltf5sgHgQCjXMaH_4g7BHfmyUcFT_2BS1aOSW_bA4ud88c4BKA-zJ_V201epcXY-6u9A5g37eCpRvet-v_ecQyycp4_kYiPQqBeYly9vlk=@protonmail.com>`.
 - Order: public release preceded vendor notification; stated as such, no embargo requested.
+- Vendor response & fix: Lightpanda merged [PR #5149](https://github.com/lightpanda-io/browser/pull/5149) (`15635f455a`, 2026-12-14T22:28:14Z) and notified the reporter that the fix is in nightly and will ship in `1.0.10` with a security advisory. Verified independently on `1.0.10-rc1` (2026-12-16).
 
 ## Evidence
 
@@ -221,9 +225,12 @@ MIT — see [LICENSE](LICENSE).
 ## Affected range
 
 Introduced in `d800f768a` (2026-10-16, "webapi: webcodecs"). Confirmed in every
-release tag from `1.0.2` through `1.0.9-rc1`, current `main` (`af083c8f0`) and the
-current nightly binary (`1.1.0-nightly.13191+7fb792dac`, sha256
-`3d7ea1b0…`) — all crash under the same PoC. No fixed build as of 2026-12-13.
+release tag from `1.0.2` through `1.0.9-rc1` (and `1.0.9`), `main` (`af083c8f0`),
+and nightly `1.1.0-nightly.13191+7fb792dac` (sha256 `3d7ea1b0…`).
+Fixed upstream in [PR #5149](https://github.com/lightpanda-io/browser/pull/5149)
+(`15635f455a95a82c79f848550a4d792ca52351d8`, merged 2026-12-14T22:28:14Z) and
+verified on `1.0.10-rc1.13365+eced51f07` (sha256 `4786e80e…`, published
+2026-12-16T11:24:37Z).
 Details: `cve-submission/range-verification.txt`.
 
 ## Fix and regression test
@@ -240,3 +247,15 @@ constructor factors plus a pre-`@memcpy` bounds check. Patched build from
 
 `evidence/hardening/patched_build.txt` and `nightly_binaries.txt` hold the
 transcripts.
+
+Upstream verification (2026-12-16): [PR #5149](https://github.com/lightpanda-io/browser/pull/5149)
+extracts `byteSize(format, frames, channels)` using `std.math.mul(u64, @as(u64, frames) * channels, format.bytesPerSample())`
+in `AudioData.zig` (`init` and `structuredDeserialize`), returning `error.TypeError` /
+`error.DataClone` on overflow, and propagates `try writer.writeBytes(self._data)`
+in `structuredSerialize`. Tested against `lightpanda-x86_64-linux` from
+`1.0.10-rc1` (`1.0.10-rc1.13365+eced51f07`, sha256
+`4786e80e01598143396d7e001dc4eeb4fb5f37cd4c1e725f7a7b23b03e3e73c5`):
+`./regression/audio_overflow_test.sh` passes (`RESULT:overflow:TypeError|bigprod:TypeError|zero:TypeError|small:RangeError|plane:RangeError|sane:OK`, `RC=0`),
+and an edge-case sweep covering `f32-planar`, `f32`, `s32-planar`, `s16-planar`
+(`(2^32-1)^2`), `u8` (`(2^32-1)^2`), `64`-byte buffer, `allocationSize`, and
+`structuredClone` returns `TypeError` for all overflow cases and `OK` for valid calls.
