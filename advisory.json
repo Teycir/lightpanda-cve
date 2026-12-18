@@ -1,7 +1,7 @@
 {
   "schema": "cve-repo-advisory/1",
   "repo": "Teycir/lightpanda-cve",
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-18",
   "source_of_truth": "This repository's own files. Null means not recorded here; never infer or invent values.",
   "title": "Lightpanda: WebCodecs AudioData integer overflow (LP-AUDIO-01)",
   "product": {
@@ -27,21 +27,22 @@
         190,
         125
       ],
-      "cve": null,
-      "status": "Fixed upstream in PR #5149; verified on 1.0.10-rc1 (2026-12-16); awaiting 1.0.10 release and vendor advisory",
+      "cve": "CVE-2026-155919",
+      "status": "CVE-2026-155919 assigned (2026-12-18); fixed upstream in PR #5149; verified on 1.0.10-rc1 (2026-12-16); awaiting 1.0.10 release and vendor advisory",
       "note": "Availability only; no confidentiality or integrity impact demonstrated."
     }
   ],
   "cve": {
-    "ids": [],
-    "status": "None assigned. Do not infer.",
+    "ids": ["CVE-2026-155919"],
+    "status": "Assigned CVE-2026-155919 by VulnCheck (CNA), request 236dff0e-2aaa-4cf3-bf4d-996f16cbbff2, submitted 2026-12-13T18:43:00Z; record published at https://www.cve.org/CVERecord?id=CVE-2026-155919 (2026-12-18).",
     "cna": "VulnCheck",
     "cna_request_id": "236dff0e-2aaa-4cf3-bf4d-996f16cbbff2",
-    "submitted": "2026-12-13T18:43:00Z"
+    "submitted": "2026-12-13T18:43:00Z",
+    "assigned": "2026-12-18"
   },
   "related_cves": [],
-  "disclosure": "Public repo 2026-12-13T18:13:16Z; vendor notified 2026-12-13T18:35:49Z via security@lightpanda.io. No embargo requested. Sent email archived at disclosure/sent/2026-12-13_183549Z_lightpanda-security.eml. Upstream fixed in PR #5149 (2026-12-14T22:28:14Z); verified on 1.0.10-rc1 (2026-12-16).",
-  "status": "Fixed upstream in PR #5149 and verified on 1.0.10-rc1; VulnCheck CNA submission in progress (236dff0e-2aaa-4cf3-bf4d-996f16cbbff2); awaiting 1.0.10 tag and vendor security advisory.",
+  "disclosure": "Public repo 2026-12-13T18:13:16Z; vendor notified 2026-12-13T18:35:49Z via security@lightpanda.io. No embargo requested. Sent email archived at disclosure/sent/2026-12-13_183549Z_lightpanda-security.eml. Upstream fixed in PR #5149 (2026-12-14T22:28:14Z); verified on 1.0.10-rc1 (2026-12-16). CVE-2026-155919 assigned by VulnCheck (CNA) 2026-12-18; record at https://www.cve.org/CVERecord?id=CVE-2026-155919.",
+  "status": "CVE-2026-155919 assigned (2026-12-18); fixed upstream in PR #5149 and verified on 1.0.10-rc1; VulnCheck CNA submission (236dff0e-2aaa-4cf3-bf4d-996f16cbbff2); awaiting 1.0.10 tag and vendor security advisory.",
   "notes": [],
   "files": {
     "readme": "README.md",
@@ -64,7 +65,7 @@
     "disclosure": [
       "disclosure/"
     ],
-    "assigned_cve_records": [],
+    "assigned_cve_records": ["CVE-2026-155919"],
     "checksums": [
       "evidence/SHA256SUMS.txt"
     ]

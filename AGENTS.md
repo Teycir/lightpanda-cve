@@ -9,7 +9,7 @@ Entry point for agents working with `Teycir/lightpanda-cve`. Machine-readable fa
 - **Issue:** Unchecked u64 multiply in the AudioData constructor lets `numberOfFrames=numberOfChannels=2^31` with an empty ArrayBuffer pass length validation; `copyTo()` computes a source offset from the unwrapped dimensions and reads out of bounds. One untrusted page crashes the process; in `serve` mode it kills the shared CDP server.
 - **Affected:** af083c8f0e17c7bb5ce65f5a93c4b2dafbbf0242 (2026-12-13, v1.1.0-dev.13208), release builds (-Doptimize=fast). Debug builds abort at the same expression.
 - **Fix status:** No fix recorded; HEAD af083c8f0 still affected.
-- **CVE:** None assigned. Do not infer.
+- **CVE:** CVE-2026-155919 assigned (2026-12-18) by VulnCheck (CNA), request `236dff0e-2aaa-4cf3-bf4d-996f16cbbff2`; record at https://www.cve.org/CVERecord?id=CVE-2026-155919
 - **Disclosure:** Vendor channel: security@lightpanda.io per upstream SECURITY.md. No message sent yet as of 2026-12-13.
 - **Status:** Draft pack, private until vendor contact.
 
@@ -17,7 +17,7 @@ Entry point for agents working with `Teycir/lightpanda-cve`. Machine-readable fa
 
 | ID | Finding | Severity | CVSS 3.1 | Status |
 |---|---|---|---|---|
-| LP-AUDIO-01 | Integer overflow in AudioData length validation -> OOB read -> remote process/server crash | High | 7.5 `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` | Confirmed in lab; vendor not yet contacted |
+| LP-AUDIO-01 | Integer overflow in AudioData length validation -> OOB read -> remote process/server crash | High | 7.5 `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` | Confirmed in lab; CVE-2026-155919 assigned (2026-12-18); vendor contacted |
 
 ## Where to look
 

@@ -11,7 +11,7 @@ Citation-ready statement of authorship and first disclosure.
 | Public report | https://github.com/Teycir/lightpanda-cve (public since 2026-12-13T18:13:16Z, tag `v1`) |
 | Vendor notified | yes — `security@lightpanda.io`, 2026-12-13T18:35:49Z (email archived in `disclosure/sent/`) |
 | This repository public | yes — 2026-12-13T18:13:16Z (precedes vendor contact) |
-| CVE | none assigned |
+| CVE | CVE-2026-155919 (assigned 2026-12-18 by VulnCheck CNA, request `236dff0e-2aaa-4cf3-bf4d-996f16cbbff2`) |
 | CNA | VulnCheck — request `236dff0e-2aaa-4cf3-bf4d-996f16cbbff2` submitted 2026-12-13T18:43:00Z; VulnCheck coordinates disclosure |
 | Advisory source | `cve-submission/advisory.md` |
 
@@ -22,5 +22,5 @@ Citation-ready statement of authorship and first disclosure.
 
 ## Not claimed
 
-- No CVE ID, no GHSA, no vendor acknowledgement.
+- No GHSA, no vendor acknowledgement.
 - Severity ratings are the reporter's own and are not vendor-confirmed.

@@ -5,6 +5,7 @@ Status: submitted; VulnCheck coordinates disclosure.
 | Field | Value |
 |---|---|
 | VulnCheck request ID | `236dff0e-2aaa-4cf3-bf4d-996f16cbbff2` |
+| CVE ID | `CVE-2026-155919` (assigned 2026-12-18; https://www.cve.org/CVERecord?id=CVE-2026-155919) |
 | Submitted (UTC) | 2026-12-13T18:43:00Z |
 | Product | lightpanda-io/browser (Lightpanda headless browser) |
 | Finding ID | LP-AUDIO-01 |

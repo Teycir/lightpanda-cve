@@ -42,12 +42,13 @@ report section it produced.
 | 2026-12-14T22:28:14Z | Upstream fix merged: [PR #5149](https://github.com/lightpanda-io/browser/pull/5149) (`15635f455a`) adds `byteSize()` with `std.math.mul` in `AudioData.zig` | [PR #5149](https://github.com/lightpanda-io/browser/pull/5149) |
 | 2026-12-16T11:24:37Z | Upstream `1.0.10-rc1` (`eced51f07`) published (106 commits ahead of PR #5149); vendor confirmed fix on nightly, `1.0.10` & advisory pending | [1.0.10-rc1](https://github.com/lightpanda-io/browser/releases/tag/1.0.10-rc1) |
 | 2026-12-16T14:22:00Z | Fix independently verified on `1.0.10-rc1.13365+eced51f07` (`4786e80e…`): `regression/audio_overflow_test.sh` `PASS` (`rc=0`) + edge-case sweep | [regression](regression/audio_overflow_test.sh) |
+| 2026-12-18T00:00:00Z | CVE-2026-155919 assigned by VulnCheck (CNA); record published at cve.org | [CVE-2026-155919](https://www.cve.org/CVERecord?id=CVE-2026-155919) · [advisory.json](advisory.json) |
 
 ## Vulnerability
 
-| ID | Vulnerability | Severity | CVSS 3.1 | Status |
-|---|---|---|---|---|
-| LP-AUDIO-01 | Integer overflow in `AudioData` length validation → out-of-bounds read → remote process/server crash | High | 7.5 `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` | Fixed upstream in [PR #5149](https://github.com/lightpanda-io/browser/pull/5149); verified on `1.0.10-rc1`; awaiting `1.0.10` & vendor advisory |
+| ID | CVE | Vulnerability | Severity | CVSS 3.1 | Status |
+|---|---|---|---|---|---|
+| LP-AUDIO-01 | CVE-2026-155919 | Integer overflow in `AudioData` length validation → out-of-bounds read → remote process/server crash | High | 7.5 `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` | Fixed upstream in [PR #5149](https://github.com/lightpanda-io/browser/pull/5149); verified on `1.0.10-rc1`; awaiting `1.0.10` & vendor advisory |
 
 ## The bug, simply
 
@@ -212,6 +213,7 @@ Full report: [`cve-submission/report_20261213_170229.md`](cve-submission/report_
   Message-ID `<9ltf5sgHgQCjXMaH_4g7BHfmyUcFT_2BS1aOSW_bA4ud88c4BKA-zJ_V201epcXY-6u9A5g37eCpRvet-v_ecQyycp4_kYiPQqBeYly9vlk=@protonmail.com>`.
 - Order: public release preceded vendor notification; stated as such, no embargo requested.
 - Vendor response & fix: Lightpanda merged [PR #5149](https://github.com/lightpanda-io/browser/pull/5149) (`15635f455a`, 2026-12-14T22:28:14Z) and notified the reporter that the fix is in nightly and will ship in `1.0.10` with a security advisory. Verified independently on `1.0.10-rc1` (2026-12-16).
+- CVE assigned: CVE-2026-155919 by VulnCheck (CNA), request `236dff0e-2aaa-4cf3-bf4d-996f16cbbff2`; record published at https://www.cve.org/CVERecord?id=CVE-2026-155919 (2026-12-18).
 
 ## Evidence
 
